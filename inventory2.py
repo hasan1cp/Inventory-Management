@@ -1,0 +1,113 @@
+products = {
+    "T-shirt" : {"price": 850, "stock": 3},
+    "Shoes" : {"price": 2500, "stock": 5},
+    "Watch" : {"price": 1500, "stock": 1}
+}
+
+
+while True:
+    print("===== INVENTORY MANAGEMENT SYSTEM=====")
+    print("1. View inventory")
+    print("2. Add Stock")
+    print("3. Purchase product")
+    print("4. Search Product" )
+    print("5. Low Stock Alert")
+    print("6. Delete Product")
+    print("7. Total Inventory Value")
+    print("8. exit")
+
+    q = input("Please Select a number from 1 to 8: ")
+    q = int(q)
+
+    if not q > 8 or q < 1:
+        if q == 1 :
+            def View_inventory(products):
+                for item, features in products.items():
+                    print(f"{item}: price-{features['price']}| stock-{features['stock']}")
+
+            View_inventory(products)
+
+        if q == 2 :
+            def add_stock(item, quantity):
+                if item in products:
+                    if quantity >=1:
+                        products[item]["stock"] += quantity
+                        print("stock added successfully")
+                        return products[item]["stock"]
+                    else:
+                        print("Negative number or zero can't be added")
+                else:
+                    print("Product not found")
+            add_stock("Watch", 10)
+
+        if q == 3 :
+            def purchase(item, quantity):
+                if item in products:
+                    if quantity <= products[item]["stock"]:
+                        total_price = quantity * products[item]["price"]
+                        remaining_stock = products[item]["stock"] - quantity
+                        products[item]["stock"] = remaining_stock
+                        print("Purchase successful")
+                        print(f"Total price of {item} = {total_price}")
+                        return products[item]['stock']
+
+                    else:
+                        print(f"Insufficient Stock and remaining stock: {products[item]['stock']}")
+                else:
+                    print("Product not found")
+            purchase("T-shirt", 2)
+
+        if q == 4:
+            def search_product(item):
+                if item in products:
+                    print(f"{item} is avaiable \n Price:{products[item]['price']} \n Stock:{products[item]['stock']}")
+        
+                else:
+                    print("Product not found")
+        
+            search_product("Shoes")   
+               
+               
+        if q == 5:
+            def low_stock_alert(products):
+                low_stock_product = {}
+                for item, features in products.items():
+                    if features["stock"] < 5 :
+                        low_stock_product[item] = features["stock"]
+
+                if not low_stock_product:
+                    print("All products have sufficient stock")
+                return "These products are running low" , low_stock_product
+
+            print(low_stock_alert(products))
+
+
+        if q == 6:
+            def deleting(item):
+                if item in products:
+                    products.pop(item)
+                    print("Product has been deleted successfully")
+                    return products
+                else:
+                    print("Product not found")
+            
+            deleting("Shoes")
+
+        if q == 7:
+            def total_inventory_value(products):
+                total = 0
+                for item, features in products.items():
+                    total_price = features["price"] * features["stock"]
+                    total += total_price
+
+                return f" Total Inventory Value is :{total}" 
+            print(total_inventory_value(products))
+
+        if q == 8 :
+            print("Exiting from the program has succeeded")
+            break    
+
+    else:
+        print("product not found")
+        
+
