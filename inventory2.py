@@ -17,7 +17,7 @@ while True:
     print("8. Add a New Product")
     print("9. exit")
 
-    q = input("Please Select a number from 1 to 8: ")
+    q = input("Please Select a number from 1 to 9: ")
     q = int(q)
 
     if not q > 9 or q < 1:
