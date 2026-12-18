@@ -14,12 +14,13 @@ while True:
     print("5. Low Stock Alert")
     print("6. Delete Product")
     print("7. Total Inventory Value")
-    print("8. exit")
+    print("8. Add a New Product")
+    print("9. exit")
 
     q = input("Please Select a number from 1 to 8: ")
     q = int(q)
 
-    if not q > 8 or q < 1:
+    if not q > 9 or q < 1:
         if q == 1 :
             def View_inventory(products):
                 for item, features in products.items():
@@ -103,7 +104,17 @@ while True:
                 return f" Total Inventory Value is :{total}" 
             print(total_inventory_value(products))
 
-        if q == 8 :
+        if q == 8:
+            def adding_product(item, price, stock):
+                if price and stock > 0 :
+                    price_stock = {}
+                    price_stock["price"] = price
+                    price_stock["stock"] = stock
+                    products[item] = price_stock
+                    print("Product has been added successfully")
+                    return products
+                
+        if q == 9 :
             print("Exiting from the program has succeeded")
             break    
 
