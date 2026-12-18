@@ -113,7 +113,7 @@ while True:
                     products[item] = price_stock
                     print("Product has been added successfully")
                     return products
-                
+            adding_product("Pen", 5, 25)    
         if q == 9 :
             print("Exiting from the program has succeeded")
             break    
