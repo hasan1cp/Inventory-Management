@@ -30,16 +30,36 @@ while True:
 
         if q == 2 :
             def add_stock(item, quantity):
-                if item in products:
-                    if quantity >=1:
-                        products[item]["stock"] += quantity
-                        print("stock added successfully")
-                        return products[item]["stock"]
-                    else:
-                        print("Negative number or zero can't be added")
-                else:
-                    print("Product not found")
-            add_stock("Watch", 10)
+                       
+                products[item]["stock"] += quantity
+                print("stock added successfully")
+                return products[item]["stock"]
+                   
+            
+            try:
+
+                user1 = input("Enter The Product Name: ")
+                if user1 not in products:
+
+                    raise KeyError
+                    
+                user2 = int(input("Please Enter an Quantity: "))
+                
+                if user2 <= 0 :
+                    raise ValueError("Quantity must be greater than zero")
+                    
+                print(add_stock(user1, user2))
+            
+            except ValueError as error:
+                print(error)
+            except KeyError:
+                print("Product not found")
+                
+
+            
+
+            
+            
 
         if q == 3 :
             def purchase(item, quantity):
