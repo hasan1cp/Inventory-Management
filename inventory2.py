@@ -64,19 +64,37 @@ while True:
         if q == 3 :
             def purchase(item, quantity):
                 if item in products:
-                    if quantity <= products[item]["stock"]:
-                        total_price = quantity * products[item]["price"]
-                        remaining_stock = products[item]["stock"] - quantity
-                        products[item]["stock"] = remaining_stock
-                        print("Purchase successful")
-                        print(f"Total price of {item} = {total_price}")
-                        return products[item]['stock']
-
+                    if quantity > 0:
+                        if quantity <= products[item]["stock"]:
+                        
+                            total_price = quantity * products[item]["price"]
+                            remaining_stock = products[item]["stock"] - quantity
+                            products[item]["stock"] = remaining_stock
+                            print("Purchase successful")
+                            print(f"Total price of {item} = {total_price} and Remaining stock = {remaining_stock}")
+                            return products[item]['stock']
+                        
+                        else:
+                            print(f"Insufficient Stock and remaining stock: {products[item]['stock']}")
                     else:
-                        print(f"Insufficient Stock and remaining stock: {products[item]['stock']}")
+                        print("Quantity must be greater than zero")
                 else:
                     print("Product not found")
-            purchase("T-shirt", 2)
+        
+            try:
+
+                user1 = input("Enter the product name: ").capitalize()
+                user2 = int(input("Enter the quantity: "))
+
+                purchase(user1,user2)
+            except ValueError as error:
+                print(error)
+                
+
+                        
+
+
+            
 
         if q == 4:
             def search_product(item):
