@@ -39,7 +39,7 @@ while True:
             
                 try:
 
-                    user1 = input("Enter The Product Name: ").capitalize
+                    user1 = input("Enter The Product Name: ").capitalize()
                     if user1 not in products:
 
                         raise KeyError
