@@ -17,43 +17,44 @@ while True:
     print("8. Add a New Product")
     print("9. exit")
 
-    q = input("Please Select a number from 1 to 9: ")
-    q = int(q)
+    try:
+        q = int(input("Please Select a number from 1 to 9: "))
+  
 
-    if not q > 9 or q < 1:
-        if q == 1 :
-            def View_inventory(products):
-                for item, features in products.items():
-                    print(f"{item}: price-{features['price']}| stock-{features['stock']}")
+        if not q > 9 or q < 1:
+            if q == 1 :
+                def View_inventory(products):
+                    for item, features in products.items():
+                        print(f"{item}: price-{features['price']}| stock-{features['stock']}")
 
-            View_inventory(products)
+                View_inventory(products)
 
-        if q == 2 :
-            def add_stock(item, quantity):
+            if q == 2 :
+                def add_stock(item, quantity):
                        
-                products[item]["stock"] += quantity
-                print("stock added successfully")
-                return products[item]["stock"]
+                    products[item]["stock"] += quantity
+                    print("stock added successfully")
+                    return products[item]["stock"]
                    
             
-            try:
+                try:
 
-                user1 = input("Enter The Product Name: ")
-                if user1 not in products:
+                    user1 = input("Enter The Product Name: ").capitalize
+                    if user1 not in products:
 
-                    raise KeyError
+                        raise KeyError
                     
-                user2 = int(input("Please Enter an Quantity: "))
+                    user2 = int(input("Please Enter an Quantity: "))
                 
-                if user2 <= 0 :
-                    raise ValueError("Quantity must be greater than zero")
+                    if user2 <= 0 :
+                        raise ValueError("Quantity must be greater than zero")
                     
-                print(add_stock(user1, user2))
+                    print(add_stock(user1, user2))
             
-            except ValueError as error:
-                print(error)
-            except KeyError:
-                print("Product not found")
+                except ValueError as error:
+                    print(error)
+                except KeyError:
+                    print("Product not found")
                 
 
             
@@ -61,34 +62,34 @@ while True:
             
             
 
-        if q == 3 :
-            def purchase(item, quantity):
-                if item in products:
-                    if quantity > 0:
-                        if quantity <= products[item]["stock"]:
+            if q == 3 :
+                def purchase(item, quantity):
+                    if item in products:
+                        if quantity > 0:
+                            if quantity <= products[item]["stock"]:
                         
-                            total_price = quantity * products[item]["price"]
-                            remaining_stock = products[item]["stock"] - quantity
-                            products[item]["stock"] = remaining_stock
-                            print("Purchase successful")
-                            print(f"Total price of {item} = {total_price} and Remaining stock = {remaining_stock}")
-                            return products[item]['stock']
+                                total_price = quantity * products[item]["price"]
+                                remaining_stock = products[item]["stock"] - quantity
+                                products[item]["stock"] = remaining_stock
+                                print("Purchase successful")
+                                print(f"Total price of {item} = {total_price} and Remaining stock = {remaining_stock}")
+                                return products[item]['stock']
                         
+                            else:
+                                print(f"Insufficient Stock and remaining stock: {products[item]['stock']}")
                         else:
-                            print(f"Insufficient Stock and remaining stock: {products[item]['stock']}")
+                            print("Quantity must be greater than zero")
                     else:
-                        print("Quantity must be greater than zero")
-                else:
-                    print("Product not found")
+                        print("Product not found")
         
-            try:
+                try:
 
-                user1 = input("Enter the product name: ").capitalize()
-                user2 = int(input("Enter the quantity: "))
+                    user1 = input("Enter the product name: ").capitalize()
+                    user2 = int(input("Enter the quantity: "))
 
-                purchase(user1,user2)
-            except ValueError as error:
-                print(error)
+                    purchase(user1,user2)
+                except ValueError as error:
+                    print(error)
                 
 
                         
@@ -96,67 +97,71 @@ while True:
 
             
 
-        if q == 4:
-            def search_product(item):
-                if item in products:
-                    print(f"{item} is avaiable \n Price:{products[item]['price']} \n Stock:{products[item]['stock']}")
-        
-                else:
-                    print("Product not found")
-        
-            search_product("Shoes")   
-               
-               
-        if q == 5:
-            def low_stock_alert(products):
-                low_stock_product = {}
-                for item, features in products.items():
-                    if features["stock"] < 5 :
-                        low_stock_product[item] = features["stock"]
-
-                if not low_stock_product:
-                    print("All products have sufficient stock")
-                return "These products are running low" , low_stock_product
-
-            print(low_stock_alert(products))
-
-
-        if q == 6:
-            def deleting(item):
-                if item in products:
-                    products.pop(item)
-                    print("Product has been deleted successfully")
-                    return products
-                else:
-                    print("Product not found")
+            if q == 4:
+                def search_product(item):
+                    if item in products:
+                        print(f"{item} is available\nPrice:{products[item]['price']}\nStock:{products[item]['stock']}")
             
-            deleting("Shoes")
+                    else:
+                        print("Product not found")
 
-        if q == 7:
-            def total_inventory_value(products):
-                total = 0
-                for item, features in products.items():
-                    total_price = features["price"] * features["stock"]
-                    total += total_price
 
-                return f" Total Inventory Value is :{total}" 
-            print(total_inventory_value(products))
+                user1 = input("Search for a product: ").capitalize()
+                search_product(user1)   
+                
+                
+            if q == 5:
+                def low_stock_alert(products):
+                    low_stock_product = {}
+                    for item, features in products.items():
+                        if features["stock"] < 5 :
+                            low_stock_product[item] = features["stock"]
 
-        if q == 8:
-            def adding_product(item, price, stock):
-                if price and stock > 0 :
-                    price_stock = {}
-                    price_stock["price"] = price
-                    price_stock["stock"] = stock
-                    products[item] = price_stock
-                    print("Product has been added successfully")
-                    return products
-            adding_product("Pen", 5, 25)    
-        if q == 9 :
-            print("Exiting from the program has succeeded")
-            break    
+                    if not low_stock_product:
+                        print("All products have sufficient stock")
+                    return "These products are running low" , low_stock_product
 
-    else:
-        print("product not found")
+                print(low_stock_alert(products))
+
+
+            if q == 6:
+                def deleting(item):
+                    if item in products:
+                        products.pop(item)
+                        print("Product has been deleted successfully")
+                        return products
+                    else:
+                        print("Product not found")
+                
+                deleting("Shoes")
+
+            if q == 7:
+                def total_inventory_value(products):
+                    total = 0
+                    for item, features in products.items():
+                        total_price = features["price"] * features["stock"]
+                        total += total_price
+
+                    return f" Total Inventory Value is :{total}" 
+                print(total_inventory_value(products))
+
+            if q == 8:
+                def adding_product(item, price, stock):
+                    if price and stock > 0 :
+                        price_stock = {}
+                        price_stock["price"] = price
+                        price_stock["stock"] = stock
+                        products[item] = price_stock
+                        print("Product has been added successfully")
+                        return products
+                adding_product("Pen", 5, 25)    
+            if q == 9 :
+                print("Exiting from the program has succeeded")
+                break    
+
+        else:
+            print("product not found")
         
-
+    except ValueError:
+        print("Wrong input")
+        print("Please Select Number only from 1 t0 9")
