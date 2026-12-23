@@ -1,7 +1,7 @@
 products = {
-    "T-shirt" : {"price": 850, "stock": 3},
+    "T-shirt" : {"price": 850, "stock": 7},
     "Shoes" : {"price": 2500, "stock": 5},
-    "Watch" : {"price": 1500, "stock": 1}
+    "Watch" : {"price": 1500, "stock": 9}
 }
 
 
@@ -116,12 +116,16 @@ while True:
                     for item, features in products.items():
                         if features["stock"] < 5 :
                             low_stock_product[item] = features["stock"]
+                    print("==== LOW STOCK ALERT ====")
+                    if low_stock_product:
+                        for item, stock in low_stock_product.items():
+                            print(f"{item} only {stock}units is remaining")
 
-                    if not low_stock_product:
-                        print("All products have sufficient stock")
-                    return "These products are running low" , low_stock_product
+                    else:
+                       print("All products have sufficient stock")
+                low_stock_alert(products)
 
-                print(low_stock_alert(products))
+                
 
 
             if q == 6:
