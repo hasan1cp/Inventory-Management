@@ -147,8 +147,8 @@ while True:
                         total_price = features["price"] * features["stock"]
                         total += total_price
 
-                    return f" Total Inventory Value is :{total}" 
-                print(total_inventory_value(products))
+                    return total
+                print("Total Inventory Value:", total_inventory_value(products))
 
             if q == 8:
                 def adding_product(item, price, stock):
