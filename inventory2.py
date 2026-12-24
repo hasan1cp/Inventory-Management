@@ -137,7 +137,8 @@ while True:
                     else:
                         print("Product not found")
                 
-                deleting("Shoes")
+                user = input("Enter the product name: ").capitalize()
+                deleting(user)
 
             if q == 7:
                 def total_inventory_value(products):
