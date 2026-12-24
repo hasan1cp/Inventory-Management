@@ -39,7 +39,7 @@ while True:
             
                 try:
 
-                    user1 = input("Enter The Product Name: ").capitalize()
+                    user1 = input("Enter The Product Name: ").capitalize().strip()
                     if user1 not in products:
 
                         raise KeyError
@@ -84,7 +84,7 @@ while True:
         
                 try:
 
-                    user1 = input("Enter the product name: ").capitalize()
+                    user1 = input("Enter the product name: ").capitalize().strip()
                     user2 = int(input("Enter the quantity: "))
 
                     purchase(user1,user2)
@@ -106,7 +106,7 @@ while True:
                         print("Product not found")
 
 
-                user1 = input("Search for a product: ").capitalize()
+                user1 = input("Search for a product: ").capitalize().strip()
                 search_product(user1)   
                 
                 
@@ -137,7 +137,7 @@ while True:
                     else:
                         print("Product not found")
                 
-                user = input("Enter the product name: ").capitalize()
+                user = input("Enter the product name: ").capitalize().strip()
                 deleting(user)
 
             if q == 7:
