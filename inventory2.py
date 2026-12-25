@@ -152,14 +152,36 @@ while True:
 
             if q == 8:
                 def adding_product(item, price, stock):
-                    if price and stock > 0 :
-                        price_stock = {}
-                        price_stock["price"] = price
-                        price_stock["stock"] = stock
-                        products[item] = price_stock
-                        print("Product has been added successfully")
-                        return products
-                adding_product("Pen", 5, 25)    
+                    if item:
+
+                        if item not in products:
+
+                            if price > 0 and stock > 0 :
+                                price_stock = {}
+                                price_stock["price"] = price
+                                price_stock["stock"] = stock
+                                products[item] = price_stock
+                                print("Product has been added successfully")
+                                return products
+                            else:
+                                print("Price and stock should be greater than zero")
+                        else:
+                            print(f"{item} already exists so select 2 for adding stock")
+                    else: print("Product name is not provided")
+
+                try:
+                    user1 = input("Enter the product name to add: ").strip().capitalize()
+                    user2 = int(input("Enter the price of the product: "))
+                    user3 = int(input("Enter an initial quantity: "))
+                            
+                    adding_product(user1, user2, user3)
+
+                except ValueError:
+                    print("Please Enter number only for price and stock")
+
+
+
+                
             if q == 9 :
                 print("Exiting from the program has succeeded")
                 break    
